@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 33% 12%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 210 100% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 15%;
+    --ring: 210 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom neon colors */
+    --neon-blue: 210 100% 50%;
+    --neon-glow: 0 0 20px hsl(210 100% 50% / 0.5), 0 0 40px hsl(210 100% 50% / 0.3);
+    --neon-glow-strong: 0 0 10px hsl(210 100% 50% / 0.8), 0 0 30px hsl(210 100% 50% / 0.5), 0 0 60px hsl(210 100% 50% / 0.3);
+    
+    /* Gradient border */
+    --gradient-border: linear-gradient(135deg, hsl(210 100% 60%), hsl(210 100% 40%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply relative rounded-lg;
+    background: linear-gradient(135deg, hsl(210 100% 50% / 0.2), hsl(210 100% 40% / 0.1));
+    border: 1px solid hsl(210 100% 50% / 0.4);
+    box-shadow: var(--neon-glow);
+  }
+
+  .neon-border-strong {
+    @apply relative rounded-lg;
+    background: linear-gradient(135deg, hsl(210 100% 50% / 0.15), hsl(210 100% 40% / 0.05));
+    border: 1px solid hsl(210 100% 50% / 0.6);
+    box-shadow: var(--neon-glow-strong);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px hsl(210 100% 50% / 0.8), 0 0 20px hsl(210 100% 50% / 0.5);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md;
+    background: linear-gradient(135deg, hsl(222 47% 10% / 0.9), hsl(222 47% 8% / 0.95));
+  }
+}
+
+@layer utilities {
+  .animate-pulse-neon {
+    animation: pulse-neon 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(210 100% 50% / 0.5), 0 0 20px hsl(210 100% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(210 100% 50% / 0.8), 0 0 40px hsl(210 100% 50% / 0.5);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-process {
+    animation: process-enter 0.4s ease-out;
+  }
+
+  @keyframes process-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
