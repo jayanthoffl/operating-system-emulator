@@ -1,73 +1,67 @@
-# Welcome to your Lovable project
+# Operating System Emulator 🧠💻
 
-## Project info
+An interactive and visual **Operating System algorithms simulator** built with **React + TypeScript**, designed to help students understand core OS concepts through **animated visualization** rather than static theory.
 
-**URL**: https://lovable.dev/projects/02608cd5-9a9f-4864-b461-1377686bd0cd
+The project currently focuses on **Page Replacement Algorithms**, a key memory management concept used in virtual memory systems, with real-time frame updates, hit/fault tracking, and historical timeline visualization.
 
-## How can I edit this code?
+> 🎯 Perfect for university OS labs, classroom demos, seminars, workshops, and self-learning.
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 📸 Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/02608cd5-9a9f-4864-b461-1377686bd0cd) and start prompting.
+### 🧾 Page Replacement Algorithm Visualizer
 
-Changes made via Lovable will be committed automatically to this repo.
+This tool simulates different **Page Replacement strategies** used by modern operating systems when a page fault occurs and memory frames are full.
 
-**Use your preferred IDE**
+Supported algorithms:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+| Algorithm | Meaning | How it Works | Characteristics |
+|-----------|---------|---------------|----------------|
+| **FIFO (First In, First Out)** | Replaces the oldest loaded page | Tracks the order pages entered the memory | Simple but may cause *Belady’s anomaly* |
+| **LRU (Least Recently Used)** | Replaces the page that has not been used for the longest time | Uses usage history | Generally performs better than FIFO |
+| **Optimal (OPT or MIN)** | Replaces the page whose next use is farthest in the future | Requires future knowledge (benchmarking ideal performance) | Theoretical best, used for comparison only |
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 📍 What You Can Visualize
 
-Follow these steps:
+- Real-time **page-by-page simulation**
+- **Page faults** vs **page hits**
+- Highlighting current memory access
+- Dynamic **frame table rendering**
+- **History log** showing which page was replaced at every step
+- Fully adjustable:
+  - Page sequence
+  - Number of frames
+  - Speed of simulation
+  - Manual play / Step / Run All
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🧠 Why Page Replacement?
 
-# Step 3: Install the necessary dependencies.
-npm i
+When a process requests a page that is not in physical memory, a **page fault** occurs.  
+The OS must choose an existing page to **evict** to make space.  
+Better page replacement decisions = fewer faults = better performance.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+This tool **visually demonstrates how different algorithms make decisions**.
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🛠 Tech Stack
 
-**Use GitHub Codespaces**
+| Technology | Description |
+|------------|------------|
+| ⚛️ **React** | UI rendering & state management |
+| 🧾 **TypeScript** | Type safety & cleaner architecture |
+| ⚡ **Vite** | Next-gen fast build tool |
+| 🎨 **Tailwind CSS** | Modern utility-first styling |
+| 🧩 **shadcn/ui** | UI components library |
+| 🌐 **React Router** | Page navigation |
+| 🧠 Custom Hooks | Simulation core logic |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
+```bash
+git clone https://github.com/jayanthoffl/operating-system-emulator.git
+cd operating-system-emulator
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/02608cd5-9a9f-4864-b461-1377686bd0cd) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
